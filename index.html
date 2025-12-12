@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Project Topic Recommendation System</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
     <!-- Falling educational accessories animation -->
@@ -23,28 +24,28 @@
     
     <div class="container">
         <header>
-           
-        <main> <h1>Project Topic Recommendation System</h1>
-            <p class="subtitle">Get personalized <span class="highlight">project ideas</span>.</p>
+            <h1><i class="fas fa-graduation-cap"></i> Project Topic Recommendation System</h1>
+            <p class="subtitle">Get personalized <span class="highlight">project ideas</span> based on your <span class="highlight">branch</span>, <span class="highlight">skills</span>, and <span class="highlight">interests</span> to excel in your academic journey.</p>
         </header>
         
+        <main>
             <section class="input-section card">
                 <form id="recommendation-form">
                     <div class="form-group">
-                        <label for="branch">Branch:</label>
+                        <label for="branch"><i class="fas fa-building"></i> Branch:</label>
                         <select id="branch" name="branch" required>
                             <option value="">-- Select Your Branch --</option>
                             <option value="CSE">Computer Science Engineering (CSE)</option>
                             <option value="IT">Information Technology (IT)</option>
                             <option value="ECE">Electronics & Communication (ECE)</option>
                             <option value="EE">Electrical Engineering (EE)</option>
-                            <option value="Mechanical">Mechanical Engineering(ME)</option>
-                            <option value="Civil">Civil Engineering(CV)</option>
+                            <option value="Mechanical">Mechanical Engineering</option>
+                            <option value="Civil">Civil Engineering</option>
                         </select>
                     </div>
                     
                     <div class="form-group">
-                        <label for="skill">Skill Level:</label>
+                        <label for="skill"><i class="fas fa-signal"></i> Skill Level:</label>
                         <select id="skill" name="skill" required>
                             <option value="">-- Select Your Skill Level --</option>
                             <option value="Beginner">Beginner</option>
@@ -54,7 +55,7 @@
                     </div>
                     
                     <div class="form-group">
-                        <label for="interest">Interest Area:</label>
+                        <label for="interest"><i class="fas fa-heart"></i> Interest Area:</label>
                         <select id="interest" name="interest" required>
                             <option value="">-- Select Your Interest Area --</option>
                             <option value="Web Development">Web Development</option>
@@ -67,7 +68,9 @@
                         </select>
                     </div>
                     
-                    <button type="submit" id="recommend-btn">Recommend Topics</button>
+                    <button type="submit" id="recommend-btn">
+                        <i class="fas fa-lightbulb"></i> Recommend Topics
+                    </button>
                 </form>
                 
                 <div id="error-message" class="error-message"></div>

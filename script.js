@@ -50,6 +50,23 @@ document.addEventListener('DOMContentLoaded', function() {
                     "Student Performance Prediction (Rule-Based)",
                     "Simple Chatbot for College FAQs",
                     "News Article Category Classifier (Rule-Based / Keyword Based)"
+                ],
+                'Web Development': [
+                    "College Event Management Portal",
+                    "Online Course Registration System",
+                    "Departmental Resource Sharing Platform"
+                ]
+            },
+            'Advanced': {
+                'Web Development': [
+                    "University Alumni Networking Platform",
+                    "Smart Campus Management System",
+                    "Real-time Collaboration Tool for Students"
+                ],
+                'Data Science & AI': [
+                    "Intelligent Academic Performance Analyzer",
+                    "Predictive Student Dropout Prevention System",
+                    "AI-powered Career Recommendation Engine"
                 ]
             }
         },
@@ -89,6 +106,13 @@ document.addEventListener('DOMContentLoaded', function() {
                     "Smart Street Lighting System (Concept Simulation UI)",
                     "Weather Monitoring UI Panel"
                 ]
+            },
+            'Intermediate': {
+                'IoT / Embedded Systems': [
+                    "Smart Agriculture Monitoring System",
+                    "Industrial Equipment Health Monitoring Dashboard",
+                    "Wireless Sensor Network Data Visualization"
+                ]
             }
         },
         'EE': {
@@ -109,6 +133,13 @@ document.addEventListener('DOMContentLoaded', function() {
                     "Machine Maintenance Schedule Tracker",
                     "Spare Parts Stock Management Tool"
                 ]
+            },
+            'Intermediate': {
+                'Management / MIS': [
+                    "Production Planning and Scheduling System",
+                    "Quality Control Tracking Dashboard",
+                    "Equipment Lifecycle Management Tool"
+                ]
             }
         },
         
@@ -120,6 +151,13 @@ document.addEventListener('DOMContentLoaded', function() {
                     "Site Worker Attendance & Shift Planner",
                     "Simple Project Timeline Management Tool"
                 ]
+            },
+            'Beginner': {
+                'Management / MIS': [
+                    "Site Survey Data Management System",
+                    "Material Procurement Tracker",
+                    "Project Documentation Manager"
+                ]
             }
         }
     };
@@ -129,17 +167,20 @@ document.addEventListener('DOMContentLoaded', function() {
         'Beginner': [
             "Student Management System",
             "Library Management System",
-            "Simple Billing System"
+            "Simple Billing System",
+            "Campus Facility Booking System"
         ],
         'Intermediate': [
             "Enhanced Student Management System with Analytics",
             "Advanced Library Management System",
-            "Billing System with Inventory Management"
+            "Billing System with Inventory Management",
+            "Academic Performance Dashboard"
         ],
         'Advanced': [
             "Enterprise Resource Planning (ERP) System",
             "Comprehensive School Management System",
-            "Advanced Inventory Management Solution"
+            "Advanced Inventory Management Solution",
+            "AI-Powered Educational Analytics Platform"
         ]
     };
     
@@ -161,11 +202,25 @@ document.addEventListener('DOMContentLoaded', function() {
         // Hide any previous error message
         hideError();
         
-        // Get recommendations
-        const recommendations = getRecommendations(branch, skill, interest);
+        // Show loading state
+        recommendBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating Recommendations...';
+        recommendBtn.disabled = true;
         
-        // Render recommendations
-        renderRecommendations(recommendations, branch, skill, interest);
+        // Simulate processing delay for better UX
+        setTimeout(() => {
+            // Get recommendations
+            const recommendations = getRecommendations(branch, skill, interest);
+            
+            // Render recommendations
+            renderRecommendations(recommendations, branch, skill, interest);
+            
+            // Restore button
+            recommendBtn.innerHTML = '<i class="fas fa-lightbulb"></i> Recommend Topics';
+            recommendBtn.disabled = false;
+            
+            // Scroll to results
+            resultsSection.scrollIntoView({ behavior: 'smooth' });
+        }, 800);
     });
     
     // Function to get recommendations based on inputs
@@ -234,7 +289,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Create heading
         const heading = document.createElement('h2');
-        heading.textContent = `Recommended Topics for ${branchNames[branch] || branch} - ${skill} - ${interest}:`;
+        heading.innerHTML = `<i class="fas fa-star"></i> Recommended Topics for ${branchNames[branch] || branch} - ${skill} - ${interest}:`;
         recommendationsList.appendChild(heading);
         
         // Create list of topics
@@ -244,7 +299,7 @@ document.addEventListener('DOMContentLoaded', function() {
         result.topics.forEach(topic => {
             const listItem = document.createElement('li');
             listItem.className = 'topic-item';
-            listItem.textContent = topic;
+            listItem.innerHTML = `<strong>${topic}</strong>`;
             list.appendChild(listItem);
         });
         
@@ -252,14 +307,14 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Show fallback message if applicable
         if (result.isFallback && result.message) {
-            fallbackMessage.textContent = result.message;
+            fallbackMessage.innerHTML = `<i class="fas fa-info-circle"></i> ${result.message}`;
             fallbackMessage.style.display = 'block';
         }
     }
     
     // Function to show error message
     function showError(message) {
-        errorMessage.textContent = message;
+        errorMessage.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${message}`;
         errorMessage.style.display = 'block';
     }
     
